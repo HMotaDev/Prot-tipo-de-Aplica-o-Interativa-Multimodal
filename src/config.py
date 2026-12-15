@@ -31,17 +31,20 @@ class PrecoModelo:
     saida: float  # inclui tokens de raciocínio ("thinking")
 
 
-# Fonte: https://ai.google.dev/gemini-api/docs/pricing (consultado em 15/12/2026).
-# Os preços mudam: confira antes de usar a estimativa em decisões reais.
+# Fonte: https://aistudio.google.com/docs/pricing (antiga ai.google.dev/gemini-api/docs/pricing),
+# tarifa Standard, consultada em 15/12/2026. Os preços mudam: confira antes de decisões reais.
 PRECOS: dict[str, PrecoModelo] = {
-    "gemini-2.5-flash": PrecoModelo(entrada=0.30, saida=2.50),
+    "gemini-3.5-flash-lite": PrecoModelo(entrada=0.30, saida=2.50),
     "gemini-3.1-flash-lite": PrecoModelo(entrada=0.25, saida=1.50),
-    "gemini-2.5-flash-lite": PrecoModelo(entrada=0.10, saida=0.40),
-    "gemini-3.5-flash": PrecoModelo(entrada=1.50, saida=9.00),
     "gemini-embedding-001": PrecoModelo(entrada=0.15, saida=0.0),
+    # Fora da página de preços em 15/12/2026 e recusado (404) para chaves novas;
+    # mantido só para calcular o custo de registros antigos.
+    "gemini-2.5-flash": PrecoModelo(entrada=0.30, saida=2.50),
 }
 
-MODELO_PADRAO = "gemini-2.5-flash"
+# O gemini-2.5-flash, padrão original, "não está mais disponível para novos usuários"
+# (erro 404 da API em 15/12/2026, que indica o gemini-3.5-flash-lite no lugar).
+MODELO_PADRAO = "gemini-3.5-flash-lite"
 MODELO_ALTERNATIVO = "gemini-3.1-flash-lite"
 MODELO_EMBEDDINGS = "gemini-embedding-001"
 

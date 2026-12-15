@@ -57,7 +57,7 @@ class SDKFalso:
 
 
 def cliente(tmp_path, fila, **kw):
-    return ClienteGemini(modelo="gemini-2.5-flash", _sdk_client=SDKFalso(fila),
+    return ClienteGemini(modelo="gemini-3.5-flash-lite", _sdk_client=SDKFalso(fila),
                          arquivo_uso=tmp_path / "uso.csv", _dormir=lambda s: None, **kw)
 
 

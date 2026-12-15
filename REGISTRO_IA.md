@@ -14,6 +14,7 @@ Este arquivo registra onde assistentes de IA ajudaram no projeto, o que foi acei
 | 15/12/2026 | Claude | Base legal para o RAG | **Aceito com ressalva:** os artigos foram resumidos (paráfrase), não copiados. Devem ser conferidos com o texto oficial no Planalto antes de qualquer uso real; os valores de dispensa foram omitidos de propósito porque mudam por decreto. |
 | 15/12/2026 | Claude | Documentos de teste | **Aceito:** documentos sintéticos de um município fictício, sem nomes, CPF, CNPJ ou dados de clientes, como exigem as regras do trabalho. |
 | 15/12/2026 | Claude (VS Code) | Instalar o ambiente no Python 3.13 do Windows | **Corrigido:** `pillow==13.0.0.post1` não existe no PyPI e quebrava o `pip install -r requirements.txt`. Fixado em `pillow==13.0.0`, a versão publicada mais próxima. As demais versões instalaram como estavam e os 23 testes passaram. |
+| 15/12/2026 | Claude (VS Code) | Primeira chamada real à API (extração do `tr_notebooks.pdf`) | **Corrigido:** a API devolveu 404 para o `gemini-2.5-flash` ("no longer available to new users"), embora ele apareça na listagem de modelos. O padrão passou a ser o `gemini-3.5-flash-lite`, indicado pela própria API, com o mesmo preço (US$ 0,30 / 2,50 por 1M tokens, aistudio.google.com/docs/pricing). O preço do `gemini-3.5-flash` saiu da tabela porque não consta na página. O erro 404 agora mostra o motivo dado pela API. O esquema Pydantic (`$defs`, `anyOf` com null, `Literal`) foi aceito sem simplificação pelos três modelos testados. |
 
 ## Como manter
 
