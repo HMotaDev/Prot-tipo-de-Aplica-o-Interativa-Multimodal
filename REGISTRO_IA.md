@@ -13,6 +13,7 @@ Este arquivo registra onde assistentes de IA ajudaram no projeto, o que foi acei
 | 15/12/2026 | Claude | Formatação de valores em reais na descrição de inconsistências | **Corrigido:** a primeira versão trocava pontos e vírgulas na frase inteira, inclusive no percentual. Foi criada a função `brl()` só para o valor. |
 | 15/12/2026 | Claude | Base legal para o RAG | **Aceito com ressalva:** os artigos foram resumidos (paráfrase), não copiados. Devem ser conferidos com o texto oficial no Planalto antes de qualquer uso real; os valores de dispensa foram omitidos de propósito porque mudam por decreto. |
 | 15/12/2026 | Claude | Documentos de teste | **Aceito:** documentos sintéticos de um município fictício, sem nomes, CPF, CNPJ ou dados de clientes, como exigem as regras do trabalho. |
+| 15/12/2026 | Claude (VS Code) | Instalar o ambiente no Python 3.13 do Windows | **Corrigido:** `pillow==13.0.0.post1` não existe no PyPI e quebrava o `pip install -r requirements.txt`. Fixado em `pillow==13.0.0`, a versão publicada mais próxima. As demais versões instalaram como estavam e os 23 testes passaram. |
 
 ## Como manter
 
