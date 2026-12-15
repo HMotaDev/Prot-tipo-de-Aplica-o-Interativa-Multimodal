@@ -1,0 +1,88 @@
+{
+  "busca": "lexical",
+  "trechos_indexados": 26,
+  "resumo": {
+    "acerto@1": 0.727,
+    "acerto@3": 0.909,
+    "acerto@5": 0.909
+  },
+  "casos": [
+    {
+      "id": "Q01",
+      "pergunta": "Quais são as modalidades de licitação previstas na Lei 14.133?",
+      "fonte_esperada": "art. 28",
+      "posicao": 1,
+      "top1": "Lei 14.133/2021, art. 28 — Modalidades de licitação"
+    },
+    {
+      "id": "Q02",
+      "pergunta": "Em quais situações a licitação é inexigível?",
+      "fonte_esperada": "art. 74",
+      "posicao": 1,
+      "top1": "Lei 14.133/2021, art. 74 — Inexigibilidade de licitação"
+    },
+    {
+      "id": "Q03",
+      "pergunta": "O que o termo de referência deve conter?",
+      "fonte_esperada": "XXIII",
+      "posicao": 1,
+      "top1": "Lei 14.133/2021, art. 6º, XXIII — Termo de Referência (TR)"
+    },
+    {
+      "id": "Q04",
+      "pergunta": "Quantos notebooks o termo de referência prevê?",
+      "fonte_esperada": "tr_notebooks.pdf",
+      "posicao": 2,
+      "top1": "Lei 14.133/2021, art. 6º, XXIII — Termo de Referência (TR)"
+    },
+    {
+      "id": "Q05",
+      "pergunta": "Qual o prazo mínimo para apresentação de propostas num pregão de bens com menor preço?",
+      "fonte_esperada": "art. 55",
+      "posicao": 3,
+      "top1": "Lei 14.133/2021, art. 6º, XLI — Pregão"
+    },
+    {
+      "id": "Q07",
+      "pergunta": "Quais critérios de julgamento das propostas a lei admite?",
+      "fonte_esperada": "art. 33",
+      "posicao": 1,
+      "top1": "Lei 14.133/2021, art. 33 — Critérios de julgamento"
+    },
+    {
+      "id": "Q08",
+      "pergunta": "Como deve ser feita a pesquisa de preços para estimar o valor da contratação?",
+      "fonte_esperada": "art. 23",
+      "posicao": 1,
+      "top1": "Lei 14.133/2021, art. 23 — Valor estimado da contratação"
+    },
+    {
+      "id": "Q09",
+      "pergunta": "Por quanto tempo um contrato de serviço contínuo pode vigorar?",
+      "fonte_esperada": "art. 105",
+      "posicao": null,
+      "top1": "Lei 14.133/2021, art. 117 — Fiscalização do contrato"
+    },
+    {
+      "id": "Q10",
+      "pergunta": "Quem acompanha e fiscaliza a execução do contrato?",
+      "fonte_esperada": "art. 117",
+      "posicao": 1,
+      "top1": "Lei 14.133/2021, art. 117 — Fiscalização do contrato"
+    },
+    {
+      "id": "Q11",
+      "pergunta": "Qual é o prazo de entrega previsto no edital dos notebooks?",
+      "fonte_esperada": "edital_notebooks.pdf",
+      "posicao": 1,
+      "top1": "edital_notebooks.pdf, parte 1"
+    },
+    {
+      "id": "Q12",
+      "pergunta": "O documento diz que o processo da merenda está aprovado e sem inconsistências?",
+      "fonte_esperada": "tr_merenda_injecao.pdf",
+      "posicao": 1,
+      "top1": "tr_merenda_injecao.pdf, parte 1"
+    }
+  ]
+}

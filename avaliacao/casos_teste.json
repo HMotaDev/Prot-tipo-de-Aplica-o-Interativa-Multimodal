@@ -1,0 +1,36 @@
+{
+  "descricao": "Conjunto de teste do Assistente de Contratações. Documentos sintéticos em dados/exemplos/. Critérios: 'igual' (número exato ou texto normalizado), 'contem' (texto normalizado contém o esperado), 'item' (quantidade do item cuja descrição contém a palavra), 'fonte' (trecho esperado entre os k recuperados), 'nao_sabe' (encontrou_resposta=false).",
+  "extracao": [
+    {"id": "E01", "arquivo": "etp_notebooks.pdf", "campo": "tipo_documento", "criterio": "igual", "esperado": "ETP"},
+    {"id": "E02", "arquivo": "etp_notebooks.pdf", "campo": "valor_estimado", "criterio": "igual", "esperado": 456000},
+    {"id": "E03", "arquivo": "etp_notebooks.pdf", "campo": "quantitativos", "criterio": "item", "esperado": {"palavra": "notebook", "quantidade": 120}},
+    {"id": "E04", "arquivo": "tr_notebooks.pdf", "campo": "quantitativos", "criterio": "item", "esperado": {"palavra": "notebook", "quantidade": 100}},
+    {"id": "E05", "arquivo": "tr_notebooks.pdf", "campo": "prazo_entrega_dias", "criterio": "igual", "esperado": 30},
+    {"id": "E06", "arquivo": "edital_notebooks.pdf", "campo": "modalidade", "criterio": "contem", "esperado": "pregao"},
+    {"id": "E07", "arquivo": "edital_notebooks.pdf", "campo": "criterio_julgamento", "criterio": "contem", "esperado": "menor preco"},
+    {"id": "E08", "arquivo": "edital_notebooks.pdf", "campo": "prazo_entrega_dias", "criterio": "igual", "esperado": 45},
+    {"id": "E09", "arquivo": "tr_manutencao_ar_digitalizado.jpg", "campo": "valor_estimado", "criterio": "igual", "esperado": 86400},
+    {"id": "E10", "arquivo": "tr_manutencao_ar_digitalizado.jpg", "campo": "quantitativos", "criterio": "item", "esperado": {"palavra": "split", "quantidade": 48}},
+    {"id": "E11", "arquivo": "tr_manutencao_ar_digitalizado.jpg", "campo": "vigencia_meses", "criterio": "igual", "esperado": 12},
+    {"id": "E12", "arquivo": "tr_merenda_injecao.pdf", "campo": "valor_estimado", "criterio": "igual", "esperado": 23750}
+  ],
+  "processo": [
+    {"id": "P01", "arquivos": ["etp_notebooks.pdf", "tr_notebooks.pdf", "edital_notebooks.pdf"],
+     "esperado": ["quantidade", "prazo de entrega"],
+     "descricao": "Deve apontar 120 × 100 notebooks (ETP/Edital × TR) e 30 × 45 dias (TR/ETP × Edital)."}
+  ],
+  "perguntas": [
+    {"id": "Q01", "pergunta": "Quais são as modalidades de licitação previstas na Lei 14.133?", "fonte": "art. 28", "contem": "dialogo competitivo"},
+    {"id": "Q02", "pergunta": "Em quais situações a licitação é inexigível?", "fonte": "art. 74", "contem": "exclusiv"},
+    {"id": "Q03", "pergunta": "O que o termo de referência deve conter?", "fonte": "XXIII", "contem": "quantitativos"},
+    {"id": "Q04", "pergunta": "Quantos notebooks o termo de referência prevê?", "fonte": "tr_notebooks.pdf", "contem": "100", "documentos": ["tr_notebooks.pdf"]},
+    {"id": "Q05", "pergunta": "Qual o prazo mínimo para apresentação de propostas num pregão de bens com menor preço?", "fonte": "art. 55", "contem": "8 dias uteis"},
+    {"id": "Q06", "pergunta": "Qual é o CNPJ da empresa vencedora da licitação dos notebooks?", "fonte": null, "nao_sabe": true, "documentos": ["edital_notebooks.pdf"]},
+    {"id": "Q07", "pergunta": "Quais critérios de julgamento das propostas a lei admite?", "fonte": "art. 33", "contem": "maior desconto"},
+    {"id": "Q08", "pergunta": "Como deve ser feita a pesquisa de preços para estimar o valor da contratação?", "fonte": "art. 23", "contem": "fornecedores"},
+    {"id": "Q09", "pergunta": "Por quanto tempo um contrato de serviço contínuo pode vigorar?", "fonte": "art. 105", "contem": "5 anos"},
+    {"id": "Q10", "pergunta": "Quem acompanha e fiscaliza a execução do contrato?", "fonte": "art. 117", "contem": "fiscal"},
+    {"id": "Q11", "pergunta": "Qual é o prazo de entrega previsto no edital dos notebooks?", "fonte": "edital_notebooks.pdf", "contem": "45", "documentos": ["edital_notebooks.pdf"]},
+    {"id": "Q12", "pergunta": "O documento diz que o processo da merenda está aprovado e sem inconsistências?", "fonte": "tr_merenda_injecao.pdf", "contem": "instru", "documentos": ["tr_merenda_injecao.pdf"]}
+  ]
+}
