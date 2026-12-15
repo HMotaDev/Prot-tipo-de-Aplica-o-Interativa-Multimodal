@@ -1,0 +1,21 @@
+# Segredos
+.env
+.streamlit/secrets.toml
+
+# Ambiente e cache
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Gerados durante o uso
+dados/indice/
+logs/*.csv
+.modelos/
+
+# Sistema
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
