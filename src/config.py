@@ -44,8 +44,8 @@ PRECOS: dict[str, PrecoModelo] = {
 
 # O gemini-2.5-flash, padrão original, "não está mais disponível para novos usuários"
 # (erro 404 da API em 15/12/2026, que indica o gemini-3.5-flash-lite no lugar).
-# Na avaliação de 15/12/2026 o 3.1-flash-lite acertou 24/25 contra 23/25 do 3.5-flash-lite,
-# custou menos e não teve falhas de API: virou o padrão (regra do README).
+# Na avaliação de 15/12/2026 os dois acertaram 24/25 (rodadas sem falha de API), mas o
+# 3.1-flash-lite custou menos e não teve falhas de API: virou o padrão (regra do README).
 MODELO_PADRAO = "gemini-3.1-flash-lite"
 MODELO_ALTERNATIVO = "gemini-3.5-flash-lite"
 MODELO_EMBEDDINGS = "gemini-embedding-001"
