@@ -87,14 +87,23 @@ def test_erros_nao_recuperaveis_nao_repetem(tmp_path, codigo, esperado):
 
 
 def test_cota_esgotada_apos_todas_as_tentativas(tmp_path):
-    c = cliente(tmp_path, [ErroFalso(429)] * 3)
+    c = cliente(tmp_path, [ErroFalso(429)] * 5)
     with pytest.raises(ErroAplicacao) as e:
         c.gerar("pergunta", "p", "sys", ["x"])
-    assert e.value.codigo == "cota_esgotada" and c._sdk.chamadas == 3
+    assert e.value.codigo == "cota_esgotada" and c._sdk.chamadas == 5
+
+
+def test_rajada_de_503_com_backoff_crescente(tmp_path):
+    esperas = []
+    c = ClienteGemini(modelo="gemini-3.5-flash-lite", arquivo_uso=tmp_path / "uso.csv",
+                      _sdk_client=SDKFalso([ErroFalso(503)] * 4 + [resposta("ok")]), _dormir=esperas.append)
+    assert c.gerar("pergunta", "p", "sys", ["x"]) == "ok"
+    assert [int(s) for s in esperas] == [2, 4, 8, 16]  # parte inteira: o jitter soma menos de 1 s
+    assert uso.ler(tmp_path / "uso.csv")[-1]["tentativas"] == "5"
 
 
 def test_sem_conexao(tmp_path):
-    c = cliente(tmp_path, [ConnectionError("dns")] * 3)
+    c = cliente(tmp_path, [ConnectionError("dns")] * 5)
     with pytest.raises(ErroAplicacao) as e:
         c.gerar("pergunta", "p", "sys", ["x"])
     assert e.value.codigo == "sem_conexao"
