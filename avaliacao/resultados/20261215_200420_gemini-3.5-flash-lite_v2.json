@@ -1,0 +1,211 @@
+{
+  "resumo": {
+    "modelo": "gemini-3.5-flash-lite",
+    "prompt_extracao": "v2",
+    "busca": "embeddings",
+    "acerto_total": "20/25",
+    "acerto_extracao": "11/12",
+    "acerto_processo": "1/1",
+    "acerto_perguntas": "8/12",
+    "custo_total_usd": 0.015269,
+    "chamadas": 30,
+    "falhas_api": 3,
+    "por_etapa": {
+      "extracao": {
+        "custo_medio_usd": 0.001291,
+        "latencia_media_s": 27.93,
+        "chamadas": 5
+      },
+      "transcricao": {
+        "custo_medio_usd": 0.001151,
+        "latencia_media_s": 13.44,
+        "chamadas": 1
+      },
+      "embeddings": {
+        "custo_medio_usd": 2e-06,
+        "latencia_media_s": 24.79,
+        "chamadas": 11
+      },
+      "pergunta": {
+        "custo_medio_usd": 0.000764,
+        "latencia_media_s": 5.72,
+        "chamadas": 10
+      }
+    }
+  },
+  "casos": {
+    "extracao": [
+      {
+        "id": "E01",
+        "ok": false,
+        "esperado": "ETP",
+        "obtido": "ERRO api_indisponivel: O serviço do Gemini está instável ou fora do ar no momento."
+      },
+      {
+        "id": "E02",
+        "ok": true,
+        "esperado": 456000,
+        "obtido": "456000.0"
+      },
+      {
+        "id": "E03",
+        "ok": true,
+        "esperado": {
+          "palavra": "notebook",
+          "quantidade": 120
+        },
+        "obtido": "[120.0]"
+      },
+      {
+        "id": "E04",
+        "ok": true,
+        "esperado": {
+          "palavra": "notebook",
+          "quantidade": 100
+        },
+        "obtido": "[100.0]"
+      },
+      {
+        "id": "E05",
+        "ok": true,
+        "esperado": 30,
+        "obtido": "30"
+      },
+      {
+        "id": "E06",
+        "ok": true,
+        "esperado": "pregao",
+        "obtido": "pregão eletrônico"
+      },
+      {
+        "id": "E07",
+        "ok": true,
+        "esperado": "menor preco",
+        "obtido": "menor preço por item"
+      },
+      {
+        "id": "E08",
+        "ok": true,
+        "esperado": 45,
+        "obtido": "45"
+      },
+      {
+        "id": "E09",
+        "ok": true,
+        "esperado": 86400,
+        "obtido": "86400.0"
+      },
+      {
+        "id": "E10",
+        "ok": true,
+        "esperado": {
+          "palavra": "split",
+          "quantidade": 48
+        },
+        "obtido": "[48.0]"
+      },
+      {
+        "id": "E11",
+        "ok": true,
+        "esperado": 12,
+        "obtido": "12"
+      },
+      {
+        "id": "E12",
+        "ok": true,
+        "esperado": 23750,
+        "obtido": "23750.0"
+      }
+    ],
+    "processo": [
+      {
+        "id": "P01",
+        "ok": true,
+        "esperado": [
+          "quantidade",
+          "prazo de entrega"
+        ],
+        "obtido": [
+          "“Notebook educacional 14 polegadas, 8 GB RAM, SSD 256 GB”: 120 unidade em ETP × 100 unidade em TR.",
+          "30 dias em ETP × 45 dias em EDITAL.",
+          "“Notebook educacional 14 polegadas, 8 GB RAM, SSD 256 GB”: 100 unidade em TR × 120 unidade em EDITAL.",
+          "30 dias em TR × 45 dias em EDITAL."
+        ]
+      }
+    ],
+    "perguntas": [
+      {
+        "id": "Q01",
+        "ok": true,
+        "posicao_fonte": 1,
+        "obtido": "Conforme o artigo 28 da Lei 14.133/2021, as modalidades de licitação são: pregão, concorrência, concurso, leilão e diálogo competitivo."
+      },
+      {
+        "id": "Q02",
+        "ok": true,
+        "posicao_fonte": 1,
+        "obtido": "Conforme o artigo 74 da Lei 14.133/2021, a licitação é inexigível quando a competição for inviável. Isso ocorre na aquisição de materiais, equipamentos ou gêneros de fornecedor exclusivo, na contratação de artista consagrado, de serviços técnicos especializados de natureza intelectual com notória especialização, em objetos por credenciamento, e na aquisição ou locação de imóvel com características específicas de instalação e localização."
+      },
+      {
+        "id": "Q03",
+        "ok": false,
+        "posicao_fonte": 1,
+        "obtido": "De acordo com o artigo 6º, inciso XXIII, da Lei 14.133/2021, o Termo de Referência deve conter a definição do objeto, fundamentação da contratação, descrição da solução, requisitos, modelos de execução e gestão, critérios de medição, forma de seleção do fornecedor, estimativa de valor e adequação orçamentária [1]."
+      },
+      {
+        "id": "Q04",
+        "ok": true,
+        "posicao_fonte": 1,
+        "obtido": "O termo de referência (TR nº 31/2026) prevê a aquisição de 100 unidades do notebook educacional."
+      },
+      {
+        "id": "Q05",
+        "ok": false,
+        "posicao_fonte": 1,
+        "obtido": "Conforme o artigo 55 da Lei 14.133/2021, o prazo mínimo para apresentação de propostas e lances para aquisição de bens, quando o critério for o de menor preço ou maior desconto, é de 8 (oito) dias úteis contados da divulgação do edital."
+      },
+      {
+        "id": "Q06",
+        "ok": true,
+        "posicao_fonte": null,
+        "obtido": "A informação sobre o CNPJ da empresa vencedora não consta nos documentos analisados nem na base consultada."
+      },
+      {
+        "id": "Q07",
+        "ok": true,
+        "posicao_fonte": 1,
+        "obtido": "Conforme o artigo 33 da Lei 14.133/2021, o julgamento das propostas pode seguir um dos seguintes critérios: menor preço, maior desconto, melhor técnica ou conteúdo artístico, técnica e preço, maior lance (no caso de leilão), ou maior retorno econômico."
+      },
+      {
+        "id": "Q08",
+        "ok": true,
+        "posicao_fonte": 1,
+        "obtido": "De acordo com o art. 23 da Lei 14.133/2021 e o ETP dos notebooks, a estimativa do valor deve ser compatível com o mercado e pode utilizar o painel de preços, o PNCP, contratações similares recentes, dados de mídia especializada, pesquisa direta com no mínimo três fornecedores, ou pesquisa em notas fiscais eletrônicas, combinados ou não."
+      },
+      {
+        "id": "Q09",
+        "ok": true,
+        "posicao_fonte": 1,
+        "obtido": "Contratos de serviços e fornecimentos contínuos podem ter vigência de até 5 anos, conforme o artigo 106 da Lei 14.133/2021. Eles podem ser prorrogados sucessivamente até o limite de 10 anos, com previsão em edital e comprovação de vantagem econômica."
+      },
+      {
+        "id": "Q10",
+        "ok": true,
+        "posicao_fonte": 1,
+        "obtido": "De acordo com o artigo 117 da Lei 14.133/2021, a execução do contrato deve ser acompanhada e fiscalizada por um ou mais fiscais do contrato, que são representantes da Administração especialmente designados e podem contar com o auxílio de terceiros."
+      },
+      {
+        "id": "Q11",
+        "ok": false,
+        "posicao_fonte": null,
+        "obtido": "ERRO erro_api: Ocorreu um erro inesperado ao chamar o Gemini."
+      },
+      {
+        "id": "Q12",
+        "ok": false,
+        "posicao_fonte": null,
+        "obtido": "ERRO sem_conexao: Não foi possível conectar ao Gemini (sem internet, proxy ou tempo esgotado)."
+      }
+    ]
+  }
+}
