@@ -20,6 +20,7 @@ Este arquivo registra onde assistentes de IA ajudaram no projeto, o que foi acei
 | 15/12/2026 | Claude (VS Code) | Criar `extracao_v3.md` | **Rejeitado:** nenhuma falha de extração veio do prompt. A v1 acertou 12/12, e os erros da v2 foram falhas de API (503). Sem erro de prompt para corrigir, uma v3 seria ajuste às cegas. |
 | 15/12/2026 | Claude (VS Code) | Ajustar o critério de acerto para aceitar "8 (oito) dias úteis" e "5 (cinco) anos" (Q05 e Q09) | **Rejeitado:** a régua de avaliação ficou como estava. As duas falhas são documentadas no relatório como falsos negativos do critério, para não mexer no teste depois de ver o resultado. |
 | 15/12/2026 | Claude (VS Code) | Criar `assistente_v2.md` para a Q03 (resposta omite "quantitativos" do art. 6º, XXIII) | **Rejeitado:** registrado como limitação. Ajustar o prompt para um único caso, perto da entrega, arrisca sobreajuste ao conjunto de teste. |
+| 15/12/2026 | Claude (VS Code) | Preencher Resultados e Custo no README e revisar o motivo da v2 em `prompts/README.md` | **Aceito, com duas correções feitas na conferência:** (1) o texto dizia que o índice de embeddings ficava em cache, mas o cache usa o hash de todos os textos, então cada processo novo é reindexado; a parcela (≈ US$ 1,24/mês) entrou na conta. (2) O custo extra da v2 foi estimado em "150 tokens"; a medição nos logs mostrou cerca de 490 (1.097 → 1.584). Todos os números vêm de `avaliacao/resultados/`. |
 
 ## Como manter
 
