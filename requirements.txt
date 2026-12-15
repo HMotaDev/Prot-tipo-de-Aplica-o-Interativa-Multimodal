@@ -1,0 +1,11 @@
+# Versões testadas em 15/12/2026 (Python 3.13)
+google-genai==3.10.0
+streamlit==1.68.0
+pymupdf==2.2
+pydantic==2.13.5
+python-dotenv==1.2.3
+numpy==2.5.3
+pillow==13.0.0.post1
+# Só para gerar os exemplos sintéticos e rodar os testes
+reportlab==5.0.1
+pytest==9.1.1
