@@ -3,7 +3,7 @@
 Trabalho Orientado: Protótipo de Aplicação Interativa Multimodal.
 Pós-Graduação em IA Generativa e Aplicações com LLMs, PUC Minas (IEC), Prof. Maurício Rodrigues da Silva.
 
-**Integrantes:** Henrique Aparecido da Mota *(complete com os demais integrantes do grupo)*
+**Integrante:** Henrique Aparecido da Mota
 
 O servidor que monta um processo de contratação (Lei 14.133/2021) recebe documentos em PDF e, muitas vezes, digitalizados por foto: Estudo Técnico Preliminar (ETP), Termo de Referência (TR) e Edital. Divergências entre eles são comuns. Por exemplo, o ETP prevê 120 notebooks, o TR fala em 100 e o edital marca um prazo diferente do TR. Hoje a conferência é manual.
 

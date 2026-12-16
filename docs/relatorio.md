@@ -4,7 +4,7 @@
 |---|---|
 | **Trabalho** | Protótipo de Aplicação Interativa Multimodal |
 | **Curso** | Pós-Graduação em IA Generativa e Aplicações com LLMs, PUC Minas (IEC). Prof. Maurício Rodrigues da Silva |
-| **Integrantes** | Henrique Aparecido da Mota |
+| **Integrante** | Henrique Aparecido da Mota |
 | **Repositório** | <https://github.com/HMotaDev/Prot-tipo-de-Aplica-o-Interativa-Multimodal> |
 | **Data** | dezembro de 2026 |
 
