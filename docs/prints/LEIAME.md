@@ -1,7 +1,10 @@
 # Prints do relatório
 
-Capturas do app (`streamlit run app/assistente.py`, modelo gemini-3.1-flash-lite) usadas em `docs/relatorio.md`.
-Nenhuma mostra a chave da API. A barra lateral só exibe "Chave da API configurada".
+Capturas do app (`streamlit run app/assistente.py`, modelo gemini-3.1-flash-lite) usadas em `docs/relatorio.md`,
+tiradas em 15/12/2026 com chamadas reais à API. O navegador (Chrome, via Playwright) foi automatizado para clicar
+como um usuário, e as capturas foram recortadas para tirar áreas vazias.
+Nenhuma mostra a chave da API. A barra lateral só exibe "Chave da API configurada". O print sem chave foi feito
+com `GEMINI_API_KEY=sua-chave-aqui` só no processo do app, sem alterar o `.env`.
 
 | Arquivo | Tela |
 |---|---|

@@ -111,7 +111,7 @@ A busca lexical errou a Q09 ("serviço contínuo pode vigorar"), porque o artigo
 
 *Figura 2. Aba Inconsistências: 120 × 100 notebooks (ETP × TR e TR × Edital) e 30 × 45 dias de prazo de entrega.*
 
-<img src="prints/03_perguntas_fontes.png" width="100%">
+<img src="prints/03_perguntas_fontes.png" width="80%">
 
 *Figura 3. Aba Perguntas: resposta com a citação e os trechos recuperados abertos em "Fontes".*
 
@@ -123,11 +123,13 @@ A busca lexical errou a Q09 ("serviço contínuo pode vigorar"), porque o artigo
 
 **Casos de erro.**
 
-<img src="prints/06_erro_arquivo_corrompido.png" width="49%"> <img src="prints/07_erro_sem_chave.png" width="49%">
+<img src="prints/06_erro_arquivo_corrompido.png" width="80%">
 
-*Figura 5. À esquerda, o PDF corrompido é barrado na validação local, sem gastar tokens. À direita, o app sem chave avisa na barra lateral e diz o que fazer, sem mostrar stack trace.*
+<img src="prints/07_erro_sem_chave.png" width="80%">
 
-<img src="prints/08_custos_uso.png" width="100%">
+*Figura 5. Em cima, o PDF corrompido é barrado na validação local, sem gastar tokens. Embaixo, o app sem chave avisa na barra lateral e diz o que fazer, sem mostrar stack trace.*
+
+<img src="prints/08_custos_uso.png" width="80%">
 
 *Figura 6. Aba Custos e uso. O app calcula a estimativa com tudo o que está em `logs/uso.csv`, inclusive chamadas de outros modelos e a indexação, então o valor difere da conta da seção 5, que usa só as rodadas de avaliação do modelo padrão.*
 
