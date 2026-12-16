@@ -20,7 +20,9 @@ O assistente:
 
 ## Como rodar do zero
 
-Pré-requisitos: Python 3.11 ou mais novo, e uma chave gratuita do Gemini em <https://aistudio.google.com/apikey>.
+Pré-requisitos: Python 3.11 ou mais novo (testado no 3.13), e uma chave gratuita do Gemini em <https://aistudio.google.com/apikey>.
+
+> **Windows:** clone numa pasta de caminho curto, como `C:\projetos`. O Streamlit instala arquivos em pastas muito profundas e, somado ao nome longo do repositório, o caminho pode passar de 260 caracteres. Nesse caso, o `pip install` falha com `WinError 206` ("O nome do arquivo ou a extensão é muito grande"). Outra saída é habilitar os caminhos longos do Windows.
 
 ```bash
 git clone https://github.com/HMotaDev/Prot-tipo-de-Aplica-o-Interativa-Multimodal.git
