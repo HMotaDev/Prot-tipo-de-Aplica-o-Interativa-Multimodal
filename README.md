@@ -97,6 +97,7 @@ flowchart LR
 | `dados/base_legal/` | Resumos didáticos de artigos da Lei 14.133/2021 |
 | `avaliacao/` | Conjunto de teste (12 extrações, 1 processo, 12 perguntas) e scripts de medição |
 | `testes/` | Testes unitários offline (pytest) |
+| `docs/` | Relatório (`relatorio.md` e `relatorio.pdf`), prints e `gerar_pdf.py` (`pip install markdown`, depois `python docs/gerar_pdf.py`; usa o Chrome ou o Edge) |
 | `REGISTRO_IA.md` | Registro do uso de assistentes de IA |
 
 ---
@@ -209,6 +210,8 @@ A estimativa feita antes da medição, com o gemini-2.5-flash e tokens chutados 
 
 - A base legal tem 19 trechos com resumos de artigos selecionados. Um produto precisaria da lei completa, dos decretos e da jurisprudência do TCU, com atualização.
 - A comparação de itens entre documentos usa sobreposição de palavras. Descrições muito diferentes do mesmo item podem passar despercebidas.
+- O app compara todos os documentos analisados entre si. Analisar documentos de processos diferentes juntos gera divergências falsas: analise um processo por vez.
+- A avaliação tem 25 casos sintéticos e uma rodada por configuração. O assistente ainda resume listas da lei (Q03), e o critério "texto contido" não aceita números por extenso ("5 (cinco) anos").
 - Não há autenticação, nem histórico persistente, nem trilha de auditoria. O `logs/uso.csv` é local.
 - Para dados reais de órgãos públicos, seria preciso usar a API paga ou o Vertex AI, que não usam os dados para treino, e avaliar a LGPD.
 
