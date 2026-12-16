@@ -222,4 +222,4 @@ A estimativa feita antes da medição, com o gemini-2.5-flash e tokens chutados 
 - Estrutura sugerida pelo guia do trabalho (Prof. Maurício Rodrigues da Silva).
 - Documentos de exemplo gerados por `dados/gerar_exemplos.py`: são todos fictícios.
 - Resumos da Lei 14.133/2021 parafraseados do texto oficial (planalto.gov.br).
-- Desenvolvimento com apoio de assistentes de IA (ChatGPT e Claude), conforme `REGISTRO_IA.md`.
+- Desenvolvimento com apoio de ferramentas de IA generativa, conforme `REGISTRO_IA.md`.

@@ -185,11 +185,11 @@ Com o gemini-3.5-flash-lite, a mesma conta dá US$ 19,01 por mês sem a indexaç
 
 ## 7. Uso de IA no desenvolvimento
 
-O registro completo está em `REGISTRO_IA.md`. Em resumo:
+O projeto usou ferramentas de IA generativa em três papéis. Cada sugestão foi registrada em `REGISTRO_IA.md` como aceita, corrigida ou rejeitada, com o motivo. O código foi revisado, os testes foram rodados e os números foram conferidos com os arquivos de resultado antes de entrar no relatório. Em resumo:
 
-- **ChatGPT** ajudou a escolher o tema e a montar o checklist dos requisitos. A sugestão de React + FastAPI foi **corrigida** para Streamlit, como exige o guia. A pilha PaddleOCR + LangChain + ChromaDB + BGE-M3 foi **rejeitada** pelos motivos da seção 3.3.
-- **Claude** gerou a estrutura do código, os esquemas, a interface e os testes, revisados e aceitos. A ideia de comparar documentos com o próprio LLM foi **rejeitada**. Dois bugs da IA foram **corrigidos** na revisão: um regex de chunking e a formatação de valores em reais.
-- **Claude no VS Code** acompanhou a primeira execução real. Ele corrigiu uma versão de biblioteca inexistente (`pillow==13.0.0.post1`), trocou o modelo recusado com 404, adicionou tempo limite e retentativa depois das falhas na avaliação e preencheu os resultados e custos. Três propostas foram **rejeitadas** com motivo: criar uma `extracao_v3` sem erro de prompt para corrigir, ajustar o critério da Q05 e da Q09 depois de ver o resultado e criar um `assistente_v2` só para a Q03. Afirmações da própria IA também foram **corrigidas** na conferência com os dados: o 3.1-flash-lite "acertar mais" (na verdade, empatou), o cache "evitar" a reindexação e o custo extra da v2 de "150 tokens" (eram 490).
+- **Assistente de conversa (planejamento):** ajudou a escolher o tema e a montar o checklist dos requisitos. A sugestão de React + FastAPI foi **corrigida** para Streamlit, como exige o guia. A pilha PaddleOCR + LangChain + ChromaDB + BGE-M3 foi **rejeitada** pelos motivos da seção 3.3.
+- **Assistente de código (primeira versão):** gerou a estrutura do código, os esquemas, a interface e os testes, que foram revisados e aceitos. A ideia de comparar documentos com o próprio LLM foi **rejeitada**. Dois bugs foram **corrigidos** na revisão: um regex de chunking e a formatação de valores em reais.
+- **Assistente no editor (execução e documentação):** acompanhou a primeira execução real. Corrigiu uma versão de biblioteca inexistente (`pillow==13.0.0.post1`), trocou o modelo recusado com 404, adicionou tempo limite e retentativa depois das falhas na avaliação e preencheu resultados e custos. Três propostas foram **rejeitadas** com motivo: criar uma `extracao_v3` sem erro de prompt para corrigir, ajustar o critério da Q05 e da Q09 depois de ver o resultado e criar um `assistente_v2` só para a Q03. Três afirmações do próprio assistente foram **corrigidas** na conferência com os dados: o 3.1-flash-lite "acertar mais" (na verdade, empatou), o cache "evitar" a reindexação e o custo extra da v2 de "150 tokens" (eram 490).
 
 ## 8. Limitações e próximos passos
 
