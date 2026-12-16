@@ -47,7 +47,7 @@ def de_status_http(status: int | None, detalhe: str = "") -> ErroAplicacao:
         return ErroAplicacao(
             "modelo_inexistente",
             "O modelo escolhido não existe ou não está disponível para esta chave.",
-            "Troque o modelo na barra lateral ou ajuste GEMINI_MODELO no .env.",
+            "Troque o modelo na barra lateral ou ajuste GEMINI_MODELO no .env. " + detalhe[:200],
         )
     if status is not None and status >= 500:
         return ErroAplicacao(

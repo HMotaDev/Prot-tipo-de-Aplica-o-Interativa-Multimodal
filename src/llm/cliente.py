@@ -20,10 +20,14 @@ T = TypeVar("T", bound=BaseModel)
 
 RECUPERAVEIS = {429, 500, 502, 503, 504}
 
+# Na avaliação real, rajadas de 503 esgotaram 3 tentativas (2 s + 4 s de espera) e uma
+# chamada sem tempo limite ficou presa por 17 min. Daí: 5 tentativas e 120 s por chamada.
+TEMPO_LIMITE_S = 120
+
 
 class ClienteGemini:
     def __init__(self, modelo: str | None = None, chave: str | None = None,
-                 max_tentativas: int = 3, espera_base_s: float = 2.0,
+                 max_tentativas: int = 5, espera_base_s: float = 2.0,
                  arquivo_uso=None, _sdk_client: Any = None,
                  _dormir: Callable[[float], None] = time.sleep):
         self.modelo = modelo or config.modelo_configurado()
@@ -38,8 +42,11 @@ class ClienteGemini:
             if not chave:
                 raise erros.chave_ausente()
             from google import genai
+            from google.genai import types
 
-            self._sdk = genai.Client(api_key=chave)
+            # Tempo limite em milissegundos; ao estourar, a falha é tratada como sem_conexao e repetida.
+            self._sdk = genai.Client(api_key=chave,
+                                     http_options=types.HttpOptions(timeout=TEMPO_LIMITE_S * 1000))
 
     # ------------------------------------------------------------------ geração
     def gerar(self, etapa: str, prompt_id: str, instrucao_sistema: str,
@@ -105,7 +112,7 @@ class ClienteGemini:
                 ultimo_erro = self._traduzir(e)
                 status = getattr(e, "code", None)
                 if (status in RECUPERAVEIS or ultimo_erro.codigo == "sem_conexao") and tentativa < self.max_tentativas:
-                    # Backoff exponencial com jitter: 2s, 4s (+ até 1s aleatório).
+                    # Backoff exponencial com jitter: 2, 4, 8, 16 s (+ até 1 s aleatório).
                     self._dormir(self.espera_base_s * 2 ** (tentativa - 1) + random.random())
                     continue
                 uso.registrar(uso.RegistroUso(
